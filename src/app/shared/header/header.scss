@@ -1,0 +1,90 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #1a237e;
+  color: white;
+  padding: 0 24px;
+  min-height: 64px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  gap: 16px;
+
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .header-nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+
+    a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+
+      &:hover, &.active {
+        color: white;
+        border-bottom-color: #ffcc02;
+      }
+    }
+  }
+
+  .role-banner {
+    background: rgba(255,255,255,0.14);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .role-banner.agent {
+    background: #ffcc02;
+    color: #111;
+  }
+
+  .header-role-switch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    button {
+      border: none;
+      background: #ffcc02;
+      color: #111;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .role-badge {
+      background: rgba(255,255,255,0.16);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+  }
+
+  .header-balance {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    .balance-label {
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+
+    .balance-amount {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffcc02;
+    }
+  }
+}

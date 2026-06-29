@@ -1,0 +1,29 @@
+<header class="header">
+  <div class="header-brand">
+    <span class="logo">💳 BadWallet</span>
+  </div>
+
+  <nav class="header-nav">
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a *ngIf="role === 'client'" routerLink="/transactions" routerLinkActive="active">Historique</a>
+    <a *ngIf="role === 'client'" routerLink="/transfer" routerLinkActive="active">Transfert</a>
+    <a *ngIf="role === 'client'" routerLink="/bills" routerLinkActive="active">Factures</a>
+    <a *ngIf="role === 'agent'" routerLink="/admin/wallets" routerLinkActive="active">Portefeuilles</a>
+    <a *ngIf="role === 'agent'" routerLink="/admin/wallets/create" routerLinkActive="active">Créer</a>
+  </nav>
+
+  <div class="role-banner" *ngIf="role === 'client'">Espace Client</div>
+  <div class="role-banner agent" *ngIf="role === 'agent'">Espace Agent</div>
+
+  <div class="header-role-switch">
+    <button type="button" (click)="toggleRole()">
+      {{ role === 'client' ? 'Passer en Agent' : 'Passer en Client' }}
+    </button>
+    <span class="role-badge">{{ role === 'client' ? 'Client' : 'Agent' }}</span>
+  </div>
+
+  <div class="header-balance" aria-label="Solde du compte">
+    <span class="balance-label">Solde</span>
+    <span class="balance-amount">{{ balanceStore.balance() | xof }}</span>
+  </div>
+</header>

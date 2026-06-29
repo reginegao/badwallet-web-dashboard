@@ -1,0 +1,24 @@
+<div class="search-page">
+  <h2>🔍 Rechercher un client</h2>
+
+  <div class="form-card">
+    <form [formGroup]="searchForm" (ngSubmit)="search()">
+      <div class="form-group">
+        <label>Numéro de téléphone</label>
+        <div class="input-row">
+          <input type="text" formControlName="phone" placeholder="771234567" />
+          <button type="submit">Rechercher</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="result" *ngIf="wallet">
+      <h3>Résultat</h3>
+      <p><strong>Nom :</strong> {{ wallet.name }}</p>
+      <p><strong>Téléphone :</strong> {{ wallet.phone }}</p>
+      <p><strong>Solde :</strong> {{ wallet.balance | xof }}</p>
+    </div>
+
+    <p class="not-found" *ngIf="notFound">Aucun client trouvé avec ce numéro.</p>
+  </div>
+</div>

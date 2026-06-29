@@ -1,0 +1,39 @@
+<div class="bills-page">
+  <h2>🧾 Factures impayées</h2>
+
+  <div class="table-card">
+    <div class="filters">
+      <label for="fournisseur">Filtrer par fournisseur</label>
+      <select id="fournisseur" [(ngModel)]="fournisseur" (change)="onFilterChange()">
+        <option value="">Tous</option>
+        <option *ngFor="let f of fournisseurs" [value]="f">{{ f }}</option>
+      </select>
+    </div>
+
+    <div class="actions" *ngIf="selected.length > 0">
+      <button (click)="payerSelection()" [disabled]="loading">
+        {{ loading ? 'Paiement...' : 'Payer ' + selected.length + ' facture(s)' }}
+      </button>
+    </div>
+
+    <table *ngIf="factures.length > 0">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Fournisseur</th>
+          <th>Date</th>
+          <th>Montant</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let f of factures" [class.selected]="selected.includes(f.id)">
+          <td><input type="checkbox" [attr.aria-label]="'Sélectionner ' + f.fournisseur" (change)="toggleSelect(f.id)" /></td>
+          <td><span class="badge">{{ f.fournisseur }}</span></td>
+          <td>{{ f.date | date:'dd/MM/yyyy' }}</td>
+          <td class="montant">{{ f.montant | xof }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="factures.length === 0" class="empty">Aucune facture impayée</p>
+  </div>
+</div>

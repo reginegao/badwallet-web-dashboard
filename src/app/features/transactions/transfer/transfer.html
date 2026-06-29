@@ -1,0 +1,38 @@
+<div class="transfer-page">
+  <h2>💸 Transfert d'argent</h2>
+
+  <div class="form-card">
+    <form [formGroup]="transferForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label>Numéro destinataire</label>
+        <input type="text" formControlName="destination" placeholder="771234567" />
+        <span class="error" *ngIf="transferForm.get('destination')?.invalid && transferForm.get('destination')?.touched">
+          Numéro invalide (9 chiffres)
+        </span>
+        <span class="error" *ngIf="transferForm.errors?.['walletNotFound'] && transferForm.touched">
+          Ce numéro n'existe pas.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label>Montant (XOF)</label>
+        <input type="number" formControlName="amount" placeholder="5000" />
+        <span class="error" *ngIf="transferForm.get('amount')?.invalid && transferForm.get('amount')?.touched">
+          Montant invalide
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label>Description (optionnel)</label>
+        <input type="text" formControlName="description" placeholder="Remboursement..." />
+      </div>
+
+      <app-loading [visible]="loading"></app-loading>
+      <button type="submit" [disabled]="transferForm.invalid || loading">
+        {{ loading ? 'Envoi en cours...' : 'Envoyer' }}
+      </button>
+
+    </form>
+  </div>
+</div>

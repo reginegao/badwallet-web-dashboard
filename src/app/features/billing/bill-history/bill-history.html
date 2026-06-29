@@ -1,0 +1,25 @@
+<div class="bill-history-page">
+  <h2>📜 Historique des paiements</h2>
+
+  <div class="table-card">
+    <table *ngIf="historique.length > 0">
+      <thead>
+        <tr>
+          <th>Fournisseur</th>
+          <th>Date</th>
+          <th>Montant</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let f of historique">
+          <td>{{ f.fournisseur }}</td>
+          <td>{{ f.date | date:'dd/MM/yyyy' }}</td>
+          <td>{{ f.montant | xof }}</td>
+          <td><span class="paid">Payé</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="historique.length === 0" class="empty">Aucun paiement effectué</p>
+  </div>
+</div>

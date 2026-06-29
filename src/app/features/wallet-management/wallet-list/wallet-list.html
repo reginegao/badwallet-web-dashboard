@@ -1,0 +1,44 @@
+<div class="wallet-list-page">
+  <div class="page-header">
+    <h2>🏦 Portefeuilles</h2>
+    <a routerLink="/admin/wallets/create" class="btn-create">+ Nouveau</a>
+  </div>
+
+  <div class="agent-panels">
+    <div class="panel-card">
+      <app-wallet-search></app-wallet-search>
+    </div>
+    <div class="panel-card">
+      <app-wallet-deposit></app-wallet-deposit>
+    </div>
+    <div class="panel-card">
+      <app-wallet-withdraw></app-wallet-withdraw>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table *ngIf="wallets.length > 0">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Téléphone</th>
+          <th>Solde</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let w of wallets">
+          <td>{{ w.name }}</td>
+          <td>{{ w.phone | phoneFormat }}</td>
+          <td class="solde">{{ w.balance | xof }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="wallets.length === 0" class="empty">Aucun portefeuille trouvé</p>
+
+    <div class="pagination">
+      <button (click)="prevPage()" [disabled]="page === 0">← Précédent</button>
+      <span>Page {{ page + 1 }}</span>
+      <button (click)="nextPage()" [disabled]="page >= totalPages - 1">Suivant →</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="create-page">
+  <h2>➕ Nouveau portefeuille</h2>
+
+  <div class="form-card">
+    <form [formGroup]="createForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label>Nom complet</label>
+        <input type="text" formControlName="name" placeholder="Fatou Diallo" />
+      </div>
+
+      <div class="form-group">
+        <label>Numéro de téléphone</label>
+        <input type="text" formControlName="phone" placeholder="771234567" />
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="fatou@email.com" />
+      </div>
+
+      <app-loading [visible]="loading"></app-loading>
+      <button type="submit" [disabled]="createForm.invalid || loading">
+        {{ loading ? 'Création...' : 'Créer le portefeuille' }}
+      </button>
+
+    </form>
+  </div>
+</div>

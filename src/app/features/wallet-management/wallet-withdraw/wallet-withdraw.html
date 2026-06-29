@@ -1,0 +1,23 @@
+<div class="withdraw-page">
+  <h2>💳 Retrait</h2>
+
+  <div class="form-card">
+    <form [formGroup]="withdrawForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label>Numéro de téléphone</label>
+        <input type="text" formControlName="phone" placeholder="771234567" />
+      </div>
+
+      <div class="form-group">
+        <label>Montant (XOF)</label>
+        <input type="number" formControlName="amount" placeholder="5000" />
+      </div>
+
+      <button type="submit" [disabled]="withdrawForm.invalid || loading">
+        {{ loading ? 'Traitement...' : 'Effectuer le retrait' }}
+      </button>
+
+    </form>
+  </div>
+</div>
